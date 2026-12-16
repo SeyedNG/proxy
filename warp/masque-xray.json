@@ -49,634 +49,6 @@
         "protocol": "masque",
         "tag": "proxy",
         "settings": {
-          "address": "162.159.198.147",
-          "port": 8443,
-          "remoteDNS": [
-            "8.8.8.8"
-          ]
-        },
-        "streamSettings": {
-          "method": "masque",
-          "masqueSettings": {
-            "warp": {
-              "privateKey": "MHcCAQEEIKgovSr2NLYxbD/9NU19Vl80hqrUw/2jSIa9bK6wM31OoAoGCCqGSM49AwEHoUQDQgAEh5A+NAYH7GJKEDhomPp9Bw8Pmx1GAq21fg1BR2KKjENvp2MzJzf+qThgPw4HQOGXpfVCxK3Bnxog0fDOZWoaVQ==",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
-              "address": [
-                "172.16.0.2/32",
-                "2606:4700:110:86ad:cb0a:ab92:4d39:ae5/128"
-              ]
-            }
-          },
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "namecheap.com",
-            "alpn": [
-              "h2"
-            ]
-          }
-        }
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      }
-    ],
-    "routing": {
-      "domainStrategy": "AsIs",
-      "rules": [
-        {
-          "type": "field",
-          "outboundTag": "block",
-          "domain": [
-            "geosite:category-ads-all",
-            "geosite:category-ads-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "proxy",
-          "domain": [
-            "domain:googleapis.cn",
-            "domain:gstatic.com"
-          ]
-        },
-        {
-          "type": "field",
-          "port": "443",
-          "network": "udp",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "geosite:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "domain:ir",
-            "geosite:category-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:ir"
-          ]
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "direct-dns"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "outboundTag": "proxy"
-        }
-      ]
-    }
-  },
-  {
-    "remarks": "زن زندگی آزادی",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        {
-          "address": "localhost",
-          "domains": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "skipFallback": true,
-          "tag": "direct-dns"
-        },
-        "8.8.8.8"
-      ],
-      "tag": "dns-module",
-      "hosts": {
-        "geosite:category-ads-all": "#3",
-        "geosite:category-ads-ir": "#3"
-      }
-    },
-    "inbounds": [
-      {
-        "tag": "socks",
-        "port": 10808,
-        "listen": "127.0.0.1",
-        "protocol": "mixed",
-        "sniffing": {
-          "enabled": false,
-          "destOverride": [
-            "http",
-            "tls"
-          ],
-          "routeOnly": false
-        },
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "allowTransparent": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "masque",
-        "tag": "proxy",
-        "settings": {
-          "address": "162.159.198.2",
-          "port": 443,
-          "remoteDNS": [
-            "8.8.8.8"
-          ]
-        },
-        "streamSettings": {
-          "method": "masque",
-          "masqueSettings": {
-            "warp": {
-              "privateKey": "MHcCAQEEIKgovSr2NLYxbD/9NU19Vl80hqrUw/2jSIa9bK6wM31OoAoGCCqGSM49AwEHoUQDQgAEh5A+NAYH7GJKEDhomPp9Bw8Pmx1GAq21fg1BR2KKjENvp2MzJzf+qThgPw4HQOGXpfVCxK3Bnxog0fDOZWoaVQ==",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
-              "address": [
-                "172.16.0.2/32",
-                "2606:4700:110:86ad:cb0a:ab92:4d39:ae5/128"
-              ]
-            }
-          },
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "chess.com",
-            "alpn": [
-              "h2"
-            ]
-          }
-        }
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      }
-    ],
-    "routing": {
-      "domainStrategy": "AsIs",
-      "rules": [
-        {
-          "type": "field",
-          "outboundTag": "block",
-          "domain": [
-            "geosite:category-ads-all",
-            "geosite:category-ads-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "proxy",
-          "domain": [
-            "domain:googleapis.cn",
-            "domain:gstatic.com"
-          ]
-        },
-        {
-          "type": "field",
-          "port": "443",
-          "network": "udp",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "geosite:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "domain:ir",
-            "geosite:category-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:ir"
-          ]
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "direct-dns"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "outboundTag": "proxy"
-        }
-      ]
-    }
-  },
-  {
-    "remarks": "زن زندگی آزادی",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        {
-          "address": "localhost",
-          "domains": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "skipFallback": true,
-          "tag": "direct-dns"
-        },
-        "8.8.8.8"
-      ],
-      "tag": "dns-module",
-      "hosts": {
-        "geosite:category-ads-all": "#3",
-        "geosite:category-ads-ir": "#3"
-      }
-    },
-    "inbounds": [
-      {
-        "tag": "socks",
-        "port": 10808,
-        "listen": "127.0.0.1",
-        "protocol": "mixed",
-        "sniffing": {
-          "enabled": false,
-          "destOverride": [
-            "http",
-            "tls"
-          ],
-          "routeOnly": false
-        },
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "allowTransparent": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "masque",
-        "tag": "proxy",
-        "settings": {
-          "address": "162.159.198.233",
-          "port": 4443,
-          "remoteDNS": [
-            "8.8.8.8"
-          ]
-        },
-        "streamSettings": {
-          "method": "masque",
-          "masqueSettings": {
-            "warp": {
-              "privateKey": "MHcCAQEEIKgovSr2NLYxbD/9NU19Vl80hqrUw/2jSIa9bK6wM31OoAoGCCqGSM49AwEHoUQDQgAEh5A+NAYH7GJKEDhomPp9Bw8Pmx1GAq21fg1BR2KKjENvp2MzJzf+qThgPw4HQOGXpfVCxK3Bnxog0fDOZWoaVQ==",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
-              "address": [
-                "172.16.0.2/32",
-                "2606:4700:110:86ad:cb0a:ab92:4d39:ae5/128"
-              ]
-            }
-          },
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "registry.npmjs.org",
-            "alpn": [
-              "h2"
-            ]
-          }
-        }
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      }
-    ],
-    "routing": {
-      "domainStrategy": "AsIs",
-      "rules": [
-        {
-          "type": "field",
-          "outboundTag": "block",
-          "domain": [
-            "geosite:category-ads-all",
-            "geosite:category-ads-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "proxy",
-          "domain": [
-            "domain:googleapis.cn",
-            "domain:gstatic.com"
-          ]
-        },
-        {
-          "type": "field",
-          "port": "443",
-          "network": "udp",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "geosite:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "domain:ir",
-            "geosite:category-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:ir"
-          ]
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "direct-dns"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "outboundTag": "proxy"
-        }
-      ]
-    }
-  },
-  {
-    "remarks": "زن زندگی آزادی",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        {
-          "address": "localhost",
-          "domains": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "skipFallback": true,
-          "tag": "direct-dns"
-        },
-        "8.8.8.8"
-      ],
-      "tag": "dns-module",
-      "hosts": {
-        "geosite:category-ads-all": "#3",
-        "geosite:category-ads-ir": "#3"
-      }
-    },
-    "inbounds": [
-      {
-        "tag": "socks",
-        "port": 10808,
-        "listen": "127.0.0.1",
-        "protocol": "mixed",
-        "sniffing": {
-          "enabled": false,
-          "destOverride": [
-            "http",
-            "tls"
-          ],
-          "routeOnly": false
-        },
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "allowTransparent": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "masque",
-        "tag": "proxy",
-        "settings": {
-          "address": "162.159.198.46",
-          "port": 4443,
-          "remoteDNS": [
-            "8.8.8.8"
-          ]
-        },
-        "streamSettings": {
-          "method": "masque",
-          "masqueSettings": {
-            "warp": {
-              "privateKey": "MHcCAQEEIKgovSr2NLYxbD/9NU19Vl80hqrUw/2jSIa9bK6wM31OoAoGCCqGSM49AwEHoUQDQgAEh5A+NAYH7GJKEDhomPp9Bw8Pmx1GAq21fg1BR2KKjENvp2MzJzf+qThgPw4HQOGXpfVCxK3Bnxog0fDOZWoaVQ==",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
-              "address": [
-                "172.16.0.2/32",
-                "2606:4700:110:86ad:cb0a:ab92:4d39:ae5/128"
-              ]
-            }
-          },
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "medium.com",
-            "alpn": [
-              "h2"
-            ]
-          }
-        }
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      }
-    ],
-    "routing": {
-      "domainStrategy": "AsIs",
-      "rules": [
-        {
-          "type": "field",
-          "outboundTag": "block",
-          "domain": [
-            "geosite:category-ads-all",
-            "geosite:category-ads-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "proxy",
-          "domain": [
-            "domain:googleapis.cn",
-            "domain:gstatic.com"
-          ]
-        },
-        {
-          "type": "field",
-          "port": "443",
-          "network": "udp",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "geosite:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "domain:ir",
-            "geosite:category-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:ir"
-          ]
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "direct-dns"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "outboundTag": "proxy"
-        }
-      ]
-    }
-  },
-  {
-    "remarks": "زن زندگی آزادی",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        {
-          "address": "localhost",
-          "domains": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "skipFallback": true,
-          "tag": "direct-dns"
-        },
-        "8.8.8.8"
-      ],
-      "tag": "dns-module",
-      "hosts": {
-        "geosite:category-ads-all": "#3",
-        "geosite:category-ads-ir": "#3"
-      }
-    },
-    "inbounds": [
-      {
-        "tag": "socks",
-        "port": 10808,
-        "listen": "127.0.0.1",
-        "protocol": "mixed",
-        "sniffing": {
-          "enabled": false,
-          "destOverride": [
-            "http",
-            "tls"
-          ],
-          "routeOnly": false
-        },
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "allowTransparent": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "masque",
-        "tag": "proxy",
-        "settings": {
           "address": "162.159.198.206",
           "port": 8443,
           "remoteDNS": [
@@ -12473,6 +11845,634 @@
           "security": "tls",
           "tlsSettings": {
             "serverName": "kucoin.com",
+            "alpn": [
+              "h3"
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "block",
+          "domain": [
+            "geosite:category-ads-all",
+            "geosite:category-ads-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:googleapis.cn",
+            "domain:gstatic.com"
+          ]
+        },
+        {
+          "type": "field",
+          "port": "443",
+          "network": "udp",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "geosite:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "domain:ir",
+            "geosite:category-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:ir"
+          ]
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "direct-dns"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "outboundTag": "proxy"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "زن زندگی آزادی",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        {
+          "address": "localhost",
+          "domains": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "skipFallback": true,
+          "tag": "direct-dns"
+        },
+        "8.8.8.8"
+      ],
+      "tag": "dns-module",
+      "hosts": {
+        "geosite:category-ads-all": "#3",
+        "geosite:category-ads-ir": "#3"
+      }
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "mixed",
+        "sniffing": {
+          "enabled": false,
+          "destOverride": [
+            "http",
+            "tls"
+          ],
+          "routeOnly": false
+        },
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "allowTransparent": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "masque",
+        "tag": "proxy",
+        "settings": {
+          "address": "162.159.198.236",
+          "port": 4443,
+          "remoteDNS": [
+            "8.8.8.8"
+          ]
+        },
+        "streamSettings": {
+          "method": "masque",
+          "masqueSettings": {
+            "warp": {
+              "privateKey": "MHcCAQEEIFwT7jQl3VeWsWs/5CiUs6wAXgurmmsemAXC3XPEcuLnoAoGCCqGSM49AwEHoUQDQgAEfhR3KWLd0VjK+8fyxMxmdQn6v69RjdijeAy41ekP4zUQC+EgLT246N4GI0tgmI/lMTrSxe7zz6f/jlJRx2KlEg==",
+              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
+              "address": [
+                "172.16.0.2/32",
+                "2606:4700:110:8525:6485:9b9d:d694:f16e/128"
+              ]
+            }
+          },
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "blog.cloudflare.com",
+            "alpn": [
+              "h2"
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "block",
+          "domain": [
+            "geosite:category-ads-all",
+            "geosite:category-ads-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:googleapis.cn",
+            "domain:gstatic.com"
+          ]
+        },
+        {
+          "type": "field",
+          "port": "443",
+          "network": "udp",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "geosite:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "domain:ir",
+            "geosite:category-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:ir"
+          ]
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "direct-dns"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "outboundTag": "proxy"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "زن زندگی آزادی",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        {
+          "address": "localhost",
+          "domains": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "skipFallback": true,
+          "tag": "direct-dns"
+        },
+        "8.8.8.8"
+      ],
+      "tag": "dns-module",
+      "hosts": {
+        "geosite:category-ads-all": "#3",
+        "geosite:category-ads-ir": "#3"
+      }
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "mixed",
+        "sniffing": {
+          "enabled": false,
+          "destOverride": [
+            "http",
+            "tls"
+          ],
+          "routeOnly": false
+        },
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "allowTransparent": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "masque",
+        "tag": "proxy",
+        "settings": {
+          "address": "162.159.198.2",
+          "port": 8443,
+          "remoteDNS": [
+            "8.8.8.8"
+          ]
+        },
+        "streamSettings": {
+          "method": "masque",
+          "masqueSettings": {
+            "warp": {
+              "privateKey": "MHcCAQEEIFwT7jQl3VeWsWs/5CiUs6wAXgurmmsemAXC3XPEcuLnoAoGCCqGSM49AwEHoUQDQgAEfhR3KWLd0VjK+8fyxMxmdQn6v69RjdijeAy41ekP4zUQC+EgLT246N4GI0tgmI/lMTrSxe7zz6f/jlJRx2KlEg==",
+              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
+              "address": [
+                "172.16.0.2/32",
+                "2606:4700:110:8525:6485:9b9d:d694:f16e/128"
+              ]
+            }
+          },
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "kucoin.com",
+            "alpn": [
+              "h3"
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "block",
+          "domain": [
+            "geosite:category-ads-all",
+            "geosite:category-ads-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:googleapis.cn",
+            "domain:gstatic.com"
+          ]
+        },
+        {
+          "type": "field",
+          "port": "443",
+          "network": "udp",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "geosite:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "domain:ir",
+            "geosite:category-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:ir"
+          ]
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "direct-dns"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "outboundTag": "proxy"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "زن زندگی آزادی",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        {
+          "address": "localhost",
+          "domains": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "skipFallback": true,
+          "tag": "direct-dns"
+        },
+        "8.8.8.8"
+      ],
+      "tag": "dns-module",
+      "hosts": {
+        "geosite:category-ads-all": "#3",
+        "geosite:category-ads-ir": "#3"
+      }
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "mixed",
+        "sniffing": {
+          "enabled": false,
+          "destOverride": [
+            "http",
+            "tls"
+          ],
+          "routeOnly": false
+        },
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "allowTransparent": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "masque",
+        "tag": "proxy",
+        "settings": {
+          "address": "2606:4700:103:789:886e:a4c:cd81:72ec",
+          "port": 8095,
+          "remoteDNS": [
+            "8.8.8.8"
+          ]
+        },
+        "streamSettings": {
+          "method": "masque",
+          "masqueSettings": {
+            "warp": {
+              "privateKey": "MHcCAQEEIFwT7jQl3VeWsWs/5CiUs6wAXgurmmsemAXC3XPEcuLnoAoGCCqGSM49AwEHoUQDQgAEfhR3KWLd0VjK+8fyxMxmdQn6v69RjdijeAy41ekP4zUQC+EgLT246N4GI0tgmI/lMTrSxe7zz6f/jlJRx2KlEg==",
+              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
+              "address": [
+                "172.16.0.2/32",
+                "2606:4700:110:8525:6485:9b9d:d694:f16e/128"
+              ]
+            }
+          },
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "stackexchange.com",
+            "alpn": [
+              "h2"
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "block",
+          "domain": [
+            "geosite:category-ads-all",
+            "geosite:category-ads-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:googleapis.cn",
+            "domain:gstatic.com"
+          ]
+        },
+        {
+          "type": "field",
+          "port": "443",
+          "network": "udp",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "geosite:private"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "domain": [
+            "domain:ir",
+            "geosite:category-ir"
+          ]
+        },
+        {
+          "type": "field",
+          "outboundTag": "direct",
+          "ip": [
+            "geoip:ir"
+          ]
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "direct-dns"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "outboundTag": "proxy"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "زن زندگی آزادی",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        {
+          "address": "localhost",
+          "domains": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "skipFallback": true,
+          "tag": "direct-dns"
+        },
+        "8.8.8.8"
+      ],
+      "tag": "dns-module",
+      "hosts": {
+        "geosite:category-ads-all": "#3",
+        "geosite:category-ads-ir": "#3"
+      }
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "mixed",
+        "sniffing": {
+          "enabled": false,
+          "destOverride": [
+            "http",
+            "tls"
+          ],
+          "routeOnly": false
+        },
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "allowTransparent": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "masque",
+        "tag": "proxy",
+        "settings": {
+          "address": "2606:4700:103::2",
+          "port": 4443,
+          "remoteDNS": [
+            "8.8.8.8"
+          ]
+        },
+        "streamSettings": {
+          "method": "masque",
+          "masqueSettings": {
+            "warp": {
+              "privateKey": "MHcCAQEEIFwT7jQl3VeWsWs/5CiUs6wAXgurmmsemAXC3XPEcuLnoAoGCCqGSM49AwEHoUQDQgAEfhR3KWLd0VjK+8fyxMxmdQn6v69RjdijeAy41ekP4zUQC+EgLT246N4GI0tgmI/lMTrSxe7zz6f/jlJRx2KlEg==",
+              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
+              "address": [
+                "172.16.0.2/32",
+                "2606:4700:110:8525:6485:9b9d:d694:f16e/128"
+              ]
+            }
+          },
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "producthunt.com",
             "alpn": [
               "h3"
             ]
